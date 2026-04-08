@@ -23,7 +23,7 @@ export function AppHeader() {
         </Link>
 
         <div className="text-xs font-semibold uppercase tracking-wide text-cyan-400/90">
-          Dark mode
+          SPACRX LAUNCHES
         </div>
       </div>
     </header>

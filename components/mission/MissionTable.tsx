@@ -13,7 +13,10 @@ const MissionTableRow = memo(function MissionTableRow({
   const status = getLaunchDisplayStatus(launch);
   return (
     <tr className="border-b border-slate-800/80 transition-colors duration-150 hover:bg-cyan-950/20">
-      <td className="px-4 py-3.5">
+      <td className="whitespace-nowrap px-4 py-3.5 text-sm font-mono tabular-nums text-slate-300">
+        #{launch.flight_number}
+      </td>
+      <td className="whitespace-nowrap px-4 py-3.5">
         <Link
           href={`/launch/${launch.id}`}
           className="font-semibold text-slate-100 transition-colors hover:text-cyan-300"
@@ -21,14 +24,11 @@ const MissionTableRow = memo(function MissionTableRow({
           {launch.name}
         </Link>
       </td>
-      <td className="hidden px-4 py-3.5 text-sm text-slate-400 tabular-nums sm:table-cell">
+      <td className="whitespace-nowrap px-4 py-3.5 text-sm tabular-nums text-slate-400">
         {formatLaunchDate(launch.date_utc)}
       </td>
-      <td className="px-4 py-3.5">
+      <td className="whitespace-nowrap px-4 py-3.5">
         <StatusBadge status={status} />
-      </td>
-      <td className="hidden px-4 py-3.5 text-right text-sm font-mono tabular-nums text-slate-300 md:table-cell">
-        #{launch.flight_number}
       </td>
     </tr>
   );
@@ -42,10 +42,16 @@ export const MissionTable = memo(function MissionTable({
   return (
     <div className="motion-safe:animate-mission-fade-in">
       <div className="glass-panel overflow-hidden rounded-2xl">
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto custom-scrollbar">
           <table className="w-full min-w-[560px] text-left text-sm">
-            <thead>
+            <thead className="whitespace-nowrap">
               <tr className="border-b border-slate-700/70 bg-slate-900/55">
+                <th
+                  scope="col"
+                  className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400"
+                >
+                  Launch No.
+                </th>
                 <th
                   scope="col"
                   className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400"
@@ -54,7 +60,7 @@ export const MissionTable = memo(function MissionTable({
                 </th>
                 <th
                   scope="col"
-                  className="hidden px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400 sm:table-cell"
+                  className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400"
                 >
                   Date
                 </th>
@@ -63,12 +69,6 @@ export const MissionTable = memo(function MissionTable({
                   className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400"
                 >
                   Status
-                </th>
-                <th
-                  scope="col"
-                  className="hidden px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-slate-400 md:table-cell"
-                >
-                  Flight
                 </th>
               </tr>
             </thead>
