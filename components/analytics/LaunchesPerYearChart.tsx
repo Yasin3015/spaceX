@@ -3,8 +3,8 @@
 import { useMemo } from "react";
 import {
   CartesianGrid,
-  Line,
-  LineChart,
+  Area,
+  AreaChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -32,7 +32,7 @@ export function LaunchesPerYearChart({ launches }: LaunchesPerYearChartProps) {
   return (
     <div className="h-[320px] w-full min-w-0">
       <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+        <AreaChart data={data} margin={{ top: 8, right: 8, left: -36, bottom: 0 }}>
           <CartesianGrid
             strokeDasharray="3 3"
             className="stroke-slate-700"
@@ -57,22 +57,28 @@ export function LaunchesPerYearChart({ launches }: LaunchesPerYearChartProps) {
             labelFormatter={(y) => `Year ${y}`}
             formatter={(value) => [value ?? "—", "Launches"]}
           />
-          <Line
-            dataKey="count"
-            name="Launches"
-            type="monotone"
-            stroke="url(#lineGradient)"
-            strokeWidth={3}
-            dot={{ r: 3, fill: "#22d3ee" }}
-            activeDot={{ r: 5, fill: "#22d3ee" }}
-          />
           <defs>
             <linearGradient id="lineGradient" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor="#06b6d4" />
               <stop offset="100%" stopColor="#818cf8" />
             </linearGradient>
+            <linearGradient id="colorGradient" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor="#06b6d4" stopOpacity={0.4} />
+              <stop offset="95%" stopColor="#818cf8" stopOpacity={0} />
+            </linearGradient>
           </defs>
-        </LineChart>
+          <Area
+            dataKey="count"
+            name="Launches"
+            type="monotone"
+            stroke="url(#lineGradient)"
+            strokeWidth={3}
+            fillOpacity={1}
+            fill="url(#colorGradient)"
+            dot={{ r: 3, fill: "#22d3ee", strokeWidth: 0 }}
+            activeDot={{ r: 5, fill: "#22d3ee", strokeWidth: 0 }}
+          />
+        </AreaChart>
       </ResponsiveContainer>
     </div>
   );
