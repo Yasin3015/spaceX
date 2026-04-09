@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { AppHeader } from "@/components/layout/AppHeader";
-import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -52,7 +51,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-linear-to-b from-sky-900 via-sky-950 to-slate-950 font-sans text-slate-100">
         <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden>
@@ -60,22 +59,20 @@ export default function RootLayout({
           <div className="space-stars space-stars--near" />
           <div className="space-stars space-stars--far" />
         </div>
-        <ThemeProvider>
-          <AppHeader />
-          <main className="flex-1">{children}</main>
-          <footer className="glass-panel mt-8 py-8 text-center text-sm text-slate-300">
-            Data from{" "}
-            <a
-              href="https://github.com/r-spacex/SpaceX-API"
-              className="font-medium text-cyan-300 underline-offset-2 hover:text-cyan-200 hover:underline"
-              target="_blank"
-              rel="noreferrer"
-            >
-              SpaceX API
-            </a>
-            . Built with Next.js.
-          </footer>
-        </ThemeProvider>
+        <AppHeader />
+        <main className="flex-1">{children}</main>
+        <footer className="glass-panel mt-8 py-8 text-center text-sm text-slate-300">
+          Data from{" "}
+          <a
+            href="https://github.com/r-spacex/SpaceX-API"
+            className="font-medium text-cyan-300 underline-offset-2 hover:text-cyan-200 hover:underline"
+            target="_blank"
+            rel="noreferrer"
+          >
+            SpaceX API
+          </a>
+          . Built with Next.js.
+        </footer>
       </body>
     </html>
   );

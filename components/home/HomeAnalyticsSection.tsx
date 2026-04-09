@@ -19,9 +19,6 @@ const LaunchesPerYearChart = dynamic(
   },
 );
 
-/**
- * Client island: `next/dynamic` with `ssr: false` must live in a Client Component (Next.js 16).
- */
 export function HomeAnalyticsSection({ launches }: { launches: SpaceXLaunch[] }) {
   return (
     <section className="glass-panel mb-14 rounded-2xl p-6 sm:p-8">
