@@ -21,6 +21,19 @@ export const metadata: Metadata = {
   },
   description:
     "SpaceX launch directory and analytics powered by the public SpaceX API.",
+  openGraph: {
+    title: "Aerospace Mission Directory",
+    description: "Explore the fascinating history of SpaceX launches. Real-time mission directory, analytics, and rocket data powered by the public SpaceX API.",
+    url: "/",
+    siteName: "Aerospace Mission Directory",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Aerospace Mission Directory",
+    description: "Explore the fascinating history of SpaceX launches. Real-time mission directory, analytics, and rocket data.",
+  },
 };
 
 export default function RootLayout({
