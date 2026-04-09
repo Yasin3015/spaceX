@@ -6,7 +6,7 @@ import { AppIcon } from "@/components/ui/AppIcon";
 
 export function AppHeader() {
   return (
-    <header className="glass-panel sticky top-0 z-40 transition-colors">
+    <header className="glass-panel relative z-40 transition-colors">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
         <Link
           href="/"
